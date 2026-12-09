@@ -140,13 +140,25 @@ public sealed class HashPropertyPage : SharpPropertyPage
 
     private void OnUi(Action action)
     {
-        if (IsHandleCreated && InvokeRequired)
+        if (IsDisposed)
         {
-            BeginInvoke(action);
+            return;
         }
-        else
+
+        try
         {
-            action();
+            if (IsHandleCreated && InvokeRequired)
+            {
+                BeginInvoke(action);
+            }
+            else
+            {
+                action();
+            }
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or ObjectDisposedException)
+        {
+            // The page was disposed between the check and the call; nothing left to update.
         }
     }
 }
