@@ -7,13 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Fixed
+## [1.1.1] - 2026-12-09
 
-- The `Calculate all` button is no longer clipped at the bottom, and the header row keeps a small gap above the first hash row.
+### Added
+
+- `CHANGELOG.md` following the Keep a Changelog format.
 
 ### Changed
 
 - The installer is named `HashPeek-Setup-x64-<version>.exe`; the version is generated from `AssemblyInfo.cs` during the build.
+
+### Fixed
+
+- The `Calculate all` button is no longer clipped at the bottom, and the header row keeps a small gap above the first hash row.
 
 ## [1.1.0] - 2026-12-09
 
@@ -48,7 +54,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - One-click copy button next to each hash.
 - Signed NSIS installer with automatic Explorer restart and clean uninstallation via Settings -> Apps -> Installed apps.
 
-[Unreleased]: https://github.com/valsaven/HashPeek/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/valsaven/HashPeek/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/valsaven/HashPeek/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/valsaven/HashPeek/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/valsaven/HashPeek/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/valsaven/HashPeek/releases/tag/v1.0.0

@@ -4,10 +4,10 @@ Unicode True
 
 ; build.ps1 injects both values from AssemblyInfo.cs; the defaults keep manual makensis runs working.
 !ifndef APPVERSION
-  !define APPVERSION "1.1.0.0"
+  !define APPVERSION "1.1.1.0"
 !endif
 !ifndef INSTALLERVERSION
-  !define INSTALLERVERSION "1.1.0"
+  !define INSTALLERVERSION "1.1.1"
 !endif
 
 Name "HashPeek"
