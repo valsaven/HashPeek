@@ -32,7 +32,7 @@ The shell extension is `HashPeek\bin\Release\net48\HashPeek.dll`.
 
 ## Install
 
-The easiest option is the signed `HashPeek-Setup.exe` from the [latest release](https://github.com/valsaven/HashPeek/releases/latest). Double-click it, confirm UAC, and HashPeek appears in **Settings → Apps → Installed apps**. **The installer stops and restarts Windows Explorer**, so save anything open in File Explorer first. Uninstall from the same Settings page.
+The easiest option is the signed `HashPeek-Setup-x64-<version>.exe` from the [latest release](https://github.com/valsaven/HashPeek/releases/latest). Double-click it, confirm UAC, and HashPeek appears in **Settings → Apps → Installed apps**. **The installer stops and restarts Windows Explorer**, so save anything open in File Explorer first. Uninstall from the same Settings page.
 
 Manual install without an installer is also possible. SharpShell has a `[ComRegisterFunction]`, so the built-in `regasm.exe` from .NET Framework also registers the Explorer property sheet handler. Open PowerShell **as Administrator** (writing HKCR requires it) and run:
 
@@ -73,9 +73,9 @@ $Thumbprint = '<your certificate SHA-1>'
 $SignTool = 'signtool.exe'
 ```
 
-That file is gitignored. You can also pass `-Thumbprint <sha1> -SignTool <path>` directly. The version fields on `HashPeek-Setup.exe` are set by the `VI...` lines at the top of `HashPeek.nsi`.
+That file is gitignored. You can also pass `-Thumbprint <sha1> -SignTool <path>` directly. The installer is named `HashPeek-Setup-x64-<version>.exe`: `build.ps1` reads the version from `AssemblyInfo.cs` and injects it into `HashPeek.nsi`; the `!ifndef` defaults there only apply to manual `makensis` runs.
 
-`HashPeek-Setup.exe` copies the DLLs to `C:\Program Files\HashPeek`, registers the COM server, and adds **HashPeek** to Settings → Apps → Installed apps. Uninstall from there. Both installer and uninstaller stop and restart Explorer automatically, so save anything open in File Explorer first. UAC elevation is required: Explorer writes to HKCR.
+`HashPeek-Setup-x64-<version>.exe` copies the DLLs to `C:\Program Files\HashPeek`, registers the COM server, and adds **HashPeek** to Settings → Apps → Installed apps. Uninstall from there. Both installer and uninstaller stop and restart Explorer automatically, so save anything open in File Explorer first. UAC elevation is required: Explorer writes to HKCR.
 
 The script targets 64-bit Windows Explorer (`Framework64\regasm.exe`). For 32-bit Explorer, change `REGASM` in `HashPeek.nsi` to the `Framework\v4.0.30319` path.
 

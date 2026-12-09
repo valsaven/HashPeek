@@ -2,8 +2,16 @@ Unicode True
 !include LogicLib.nsh
 !include MUI2.nsh
 
+; build.ps1 injects both values from AssemblyInfo.cs; the defaults keep manual makensis runs working.
+!ifndef APPVERSION
+  !define APPVERSION "1.1.0.0"
+!endif
+!ifndef INSTALLERVERSION
+  !define INSTALLERVERSION "1.1.0"
+!endif
+
 Name "HashPeek"
-OutFile "HashPeek-Setup.exe"
+OutFile "HashPeek-Setup-x64-${INSTALLERVERSION}.exe"
 InstallDir "$PROGRAMFILES64\HashPeek"
 RequestExecutionLevel admin
 
@@ -12,14 +20,14 @@ RequestExecutionLevel admin
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\HashPeek"
 !define CLSID "{e2c4a1f7-5b8d-4a3e-9c60-7d1f2b6a8c34}"
 
-VIProductVersion "1.1.0.0"
-VIFileVersion "1.1.0.0"
+VIProductVersion "${APPVERSION}"
+VIFileVersion "${APPVERSION}"
 VIAddVersionKey "ProductName" "HashPeek"
-VIAddVersionKey "ProductVersion" "1.1.0.0"
+VIAddVersionKey "ProductVersion" "${APPVERSION}"
 VIAddVersionKey "FileDescription" "HashPeek - Explorer hash tab"
-VIAddVersionKey "FileVersion" "1.1.0.0"
+VIAddVersionKey "FileVersion" "${APPVERSION}"
 VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 Val Saven"
-VIAddVersionKey "OriginalFilename" "HashPeek-Setup.exe"
+VIAddVersionKey "OriginalFilename" "HashPeek-Setup-x64-${INSTALLERVERSION}.exe"
 VIAddVersionKey "Language" "English (United States)"
 
 !macro StopExplorer
