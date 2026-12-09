@@ -13,13 +13,14 @@ public sealed class HashPropertyPage : SharpPropertyPage
     private readonly Dictionary<string, TextBox> hashBoxes = new Dictionary<string, TextBox>();
     private readonly Label statusLabel;
     private readonly ToolTip toolTip = new ToolTip();
+    private readonly Bitmap copyIcon;
     private bool closed;
 
     public HashPropertyPage()
     {
         PageTitle = "Hashes";
 
-        var names = new[] { "SHA-1", "SHA-256", "SHA-512", "MD5", "CRC32", "xxHash64", "XXH3_64", "BLAKE3" };
+        var names = HashCalculator.AlgorithmNames;
         var table = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
@@ -41,7 +42,7 @@ public sealed class HashPropertyPage : SharpPropertyPage
         table.Controls.Add(statusLabel, 0, 0);
         table.SetColumnSpan(statusLabel, 3);
 
-        var copyIcon = CreateCopyIcon();
+        copyIcon = CreateCopyIcon();
         for (var i = 0; i < names.Length; i++)
         {
             var row = i + 1;
@@ -64,7 +65,15 @@ public sealed class HashPropertyPage : SharpPropertyPage
             {
                 if (valueBox.Text.Length > 0 && valueBox.Text != "...")
                 {
-                    Clipboard.SetText(valueBox.Text);
+                    try
+                    {
+                        Clipboard.SetText(valueBox.Text);
+                    }
+                    catch (Exception ex)
+                    {
+                        // The clipboard can be locked by another process; report it instead of failing silently.
+                        statusLabel.Text = "Copy failed: " + ex.Message;
+                    }
                 }
             };
             table.Controls.Add(copyButton, 2, row);
@@ -95,6 +104,17 @@ public sealed class HashPropertyPage : SharpPropertyPage
     {
         closed = true;
         base.OnPropertySheetClose();
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            copyIcon.Dispose();
+            toolTip.Dispose();
+        }
+
+        base.Dispose(disposing);
     }
 
     private async Task CalculateAsync(string path)
@@ -140,13 +160,25 @@ public sealed class HashPropertyPage : SharpPropertyPage
 
     private void OnUi(Action action)
     {
-        if (IsHandleCreated && InvokeRequired)
+        if (IsDisposed)
         {
-            BeginInvoke(action);
+            return;
         }
-        else
+
+        try
         {
-            action();
+            if (IsHandleCreated && InvokeRequired)
+            {
+                BeginInvoke(action);
+            }
+            else
+            {
+                action();
+            }
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or ObjectDisposedException)
+        {
+            // The page was disposed between the check and the call; nothing left to update.
         }
     }
 }

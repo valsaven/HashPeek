@@ -6,6 +6,17 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 
+# Fail fast when the assembly version and the installer version fields drift apart.
+$asmInfo = Get-Content (Join-Path $root 'HashPeek\Properties\AssemblyInfo.cs') -Raw
+$nsiText = Get-Content (Join-Path $root 'HashPeek.nsi') -Raw
+$assemblyVersion = [regex]::Match($asmInfo, 'AssemblyVersion\("([^"]+)"\)').Groups[1].Value
+$fileVersion = [regex]::Match($asmInfo, 'AssemblyFileVersion\("([^"]+)"\)').Groups[1].Value
+$nsiProductVersion = [regex]::Match($nsiText, 'VIProductVersion "([^"]+)"').Groups[1].Value
+$nsiFileVersion = [regex]::Match($nsiText, 'VIFileVersion "([^"]+)"').Groups[1].Value
+if ($assemblyVersion -ne $fileVersion -or $assemblyVersion -ne $nsiProductVersion -or $assemblyVersion -ne $nsiFileVersion) {
+    throw "Version mismatch: AssemblyVersion=$assemblyVersion, AssemblyFileVersion=$fileVersion, VIProductVersion=$nsiProductVersion, VIFileVersion=$nsiFileVersion"
+}
+
 # Signing identity lives in an untracked local file, not in the repository.
 $local = Join-Path $root 'build.local.ps1'
 if (-not $Thumbprint -and (Test-Path $local)) { . $local }
