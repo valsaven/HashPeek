@@ -19,7 +19,7 @@ public sealed class HashPropertyPage : SharpPropertyPage
     {
         PageTitle = "Hashes";
 
-        var names = new[] { "SHA-1", "SHA-256", "SHA-512", "MD5", "CRC32", "xxHash64", "XXH3_64", "BLAKE3" };
+        var names = HashCalculator.AlgorithmNames;
         var table = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,

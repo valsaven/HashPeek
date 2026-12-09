@@ -45,6 +45,7 @@ public class HashCalculatorTests
             };
 
             Assert.Equal(expected.Count, results.Count);
+            Assert.Equal(HashCalculator.AlgorithmNames, results.Select(result => result.Name));
             foreach (var result in results)
             {
                 Assert.Equal(expected[result.Name], result.Value);

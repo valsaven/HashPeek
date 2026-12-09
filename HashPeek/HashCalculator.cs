@@ -24,6 +24,12 @@ public static class HashCalculator
 {
     private const int BufferSize = 1024 * 1024;
 
+    // Single source of truth: the UI rows and the computed results are both keyed by these names.
+    public static readonly string[] AlgorithmNames =
+    {
+        "SHA-1", "SHA-256", "SHA-512", "MD5", "CRC32", "xxHash64", "XXH3_64", "BLAKE3"
+    };
+
     public static IReadOnlyList<HashResult> Compute(string filePath, IProgress<int>? progress = null)
     {
         using var sha1 = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
@@ -66,14 +72,14 @@ public static class HashCalculator
 
         return new[]
         {
-            new HashResult("SHA-1", ToHex(sha1.GetHashAndReset())),
-            new HashResult("SHA-256", ToHex(sha256.GetHashAndReset())),
-            new HashResult("SHA-512", ToHex(sha512.GetHashAndReset())),
-            new HashResult("MD5", ToHex(md5.GetHashAndReset())),
-            new HashResult("CRC32", ToHexBigEndian(crc32.GetCurrentHash())),
-            new HashResult("xxHash64", ToHex(xxHash64.GetCurrentHash())),
-            new HashResult("XXH3_64", ToHex(xxHash3.GetCurrentHash())),
-            new HashResult("BLAKE3", ToHex(blake3.Finish()))
+            new HashResult(AlgorithmNames[0], ToHex(sha1.GetHashAndReset())),
+            new HashResult(AlgorithmNames[1], ToHex(sha256.GetHashAndReset())),
+            new HashResult(AlgorithmNames[2], ToHex(sha512.GetHashAndReset())),
+            new HashResult(AlgorithmNames[3], ToHex(md5.GetHashAndReset())),
+            new HashResult(AlgorithmNames[4], ToHexBigEndian(crc32.GetCurrentHash())),
+            new HashResult(AlgorithmNames[5], ToHex(xxHash64.GetCurrentHash())),
+            new HashResult(AlgorithmNames[6], ToHex(xxHash3.GetCurrentHash())),
+            new HashResult(AlgorithmNames[7], ToHex(blake3.Finish()))
         };
     }
 
