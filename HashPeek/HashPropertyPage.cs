@@ -39,7 +39,7 @@ public sealed class HashPropertyPage : SharpPropertyPage
         table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 84));
         table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 28));
-        table.RowStyles.Add(new RowStyle(SizeType.Absolute, 30));
+        table.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
         for (var row = 1; row <= names.Length; row++)
         {
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, 26));
@@ -47,15 +47,18 @@ public sealed class HashPropertyPage : SharpPropertyPage
         table.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); // absorbs leftover height
 
         // Header row: status text plus a button that computes everything in one pass.
+        // A percent row fills the header cell; an absolute row would overflow the
+        // margin-shrunk cell and clip the button's bottom border.
         var header = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
             ColumnCount = 2,
-            RowCount = 1
+            RowCount = 1,
+            Margin = new Padding(0, 2, 0, 4)
         };
         header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         header.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120));
-        header.RowStyles.Add(new RowStyle(SizeType.Absolute, 30));
+        header.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
         statusLabel = new Label { Text = "Ready", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft };
         header.Controls.Add(statusLabel, 0, 0);
