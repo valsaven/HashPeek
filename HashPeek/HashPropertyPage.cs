@@ -64,7 +64,15 @@ public sealed class HashPropertyPage : SharpPropertyPage
             {
                 if (valueBox.Text.Length > 0 && valueBox.Text != "...")
                 {
-                    Clipboard.SetText(valueBox.Text);
+                    try
+                    {
+                        Clipboard.SetText(valueBox.Text);
+                    }
+                    catch (Exception ex)
+                    {
+                        // The clipboard can be locked by another process; report it instead of failing silently.
+                        statusLabel.Text = "Copy failed: " + ex.Message;
+                    }
                 }
             };
             table.Controls.Add(copyButton, 2, row);
