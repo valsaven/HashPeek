@@ -13,6 +13,7 @@ public sealed class HashPropertyPage : SharpPropertyPage
     private readonly Dictionary<string, TextBox> hashBoxes = new Dictionary<string, TextBox>();
     private readonly Label statusLabel;
     private readonly ToolTip toolTip = new ToolTip();
+    private readonly Bitmap copyIcon;
     private bool closed;
 
     public HashPropertyPage()
@@ -41,7 +42,7 @@ public sealed class HashPropertyPage : SharpPropertyPage
         table.Controls.Add(statusLabel, 0, 0);
         table.SetColumnSpan(statusLabel, 3);
 
-        var copyIcon = CreateCopyIcon();
+        copyIcon = CreateCopyIcon();
         for (var i = 0; i < names.Length; i++)
         {
             var row = i + 1;
@@ -103,6 +104,17 @@ public sealed class HashPropertyPage : SharpPropertyPage
     {
         closed = true;
         base.OnPropertySheetClose();
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            copyIcon.Dispose();
+            toolTip.Dispose();
+        }
+
+        base.Dispose(disposing);
     }
 
     private async Task CalculateAsync(string path)
