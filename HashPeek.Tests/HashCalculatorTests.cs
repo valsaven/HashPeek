@@ -4,6 +4,29 @@ namespace HashPeek.Tests;
 
 public class HashCalculatorTests
 {
+    [Fact]
+    public void Compute_Subset_ReturnsOnlyTheRequestedHashes()
+    {
+        var path = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(path, "abc");
+
+            var all = HashCalculator.Compute(path);
+            var subset = HashCalculator.Compute(path, new[] { "CRC32", "BLAKE3" });
+
+            Assert.Equal(new[] { "CRC32", "BLAKE3" }, subset.Select(result => result.Name));
+            foreach (var result in subset)
+            {
+                Assert.Equal(all.Single(hash => hash.Name == result.Name).Value, result.Value);
+            }
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
     [Theory]
     [InlineData("abc",
         "a9993e364706816aba3e25717850c26c9cd0d89d",

@@ -52,7 +52,7 @@ Then restart Explorer again. Use the `Framework\v4.0.30319` path instead if Expl
 
 ## Usage
 
-Select one file, open **Properties**, and switch to the **Hashes** tab. The page shows `Calculating...` with progress until all hashes are ready. Each row has a small copy-icon button; hovering it shows `Copy to clipboard`. If calculation fails, the error appears at the top of the page.
+Select one file, open **Properties**, and switch to the **Hashes** tab. For files under 700 MB all hashes are computed automatically, in one pass, with progress until they are ready. For larger files nothing is computed until you ask: each row has a play button that computes just that hash, and **Calculate all** computes everything in a single pass. Once a hash is ready, its button turns into a copy button; hovering it shows `Copy to clipboard`. If calculation fails, the error appears at the top of the page.
 
 The tab only appears for a single selected file, not for folders or multiple selections.
 
